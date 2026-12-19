@@ -1,0 +1,2 @@
+# only for the ML-KEM cross-check tests; skipped automatically if absent
+pqcrypto==1.0.0

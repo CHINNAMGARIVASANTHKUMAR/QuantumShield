@@ -1,0 +1,7 @@
+services:
+  quantumshield:
+    build: .
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["qsdata:/data"]
+    environment: {QS_DB: /data/quantumshield.db}
+volumes: {qsdata: {}}

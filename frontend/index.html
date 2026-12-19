@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuantumShield Pro</title>
+<style>
+:root{--bg:#0a0f1e;--card:#121a30;--b:#233153;--t:#e8edff;--m:#8d9bc4;--ac:#22d3ee;--Critical:#ef4444;--High:#f97316;--Medium:#eab308;--Low:#38bdf8;--Info:#64748b;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16295a 0,var(--bg) 60%);color:var(--t);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--b);flex-wrap:wrap}h1{font-size:19px;margin:0}h1 span{color:var(--ac)}
+nav{display:flex;gap:6px;margin-left:auto}nav button{background:none;border:1px solid var(--b);color:var(--m);padding:7px 14px;border-radius:8px;cursor:pointer}nav button.on{background:var(--ac);color:#04212a;border-color:var(--ac);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:22px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:16px}.card h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input[type=text]{flex:1;min-width:240px;background:#0b1328;border:1px solid var(--b);color:var(--t);padding:10px 12px;border-radius:8px}
+.go{background:var(--ac);color:#04212a;border:0;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer}.go:disabled{opacity:.5}.ghost{background:none;color:var(--ac);border:1px solid var(--ac);padding:8px 14px;border-radius:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.muted{color:var(--m)}.err{color:var(--Critical)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#06101f}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--b);vertical-align:top}th{color:var(--m);font-size:12px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0}.bar i{display:block;height:10px;border-radius:5px}.rec{border-left:3px solid var(--ac);padding:6px 12px;margin:8px 0;background:#0e1730;border-radius:0 8px 8px 0}code{background:#0b1328;padding:2px 6px;border-radius:5px;color:#9fe7f5;word-break:break-word}
+.hero{padding:10px 28px;border-bottom:1px solid var(--b);background:linear-gradient(90deg,#0f2a4a,#1b1450 55%,#0a0f1e)}.card{box-shadow:0 8px 30px rgba(0,0,0,.25)}
+h1{background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.ghost{text-decoration:none;display:inline-block}
+#ring{filter:drop-shadow(0 0 6px currentColor)}</style></head><body>
+<header><h1>Quantum<span>Shield</span> Pro</h1><span class="muted">Post-quantum readiness dashboard</span>
+<nav><button class="on" data-t="web">Website scan</button><button data-t="code">Code scan &amp; secure</button><button data-t="msg">Encrypt &amp; decrypt</button><button data-t="hist">History</button><button data-t="bench">Benchmarks</button></nav></header>
+<div class="hero"><b>Post-quantum readiness</b><span class="muted"> Scan sites and code, secure it, encrypt with ML-KEM-768 + X25519, sign with Ed25519 + ML-DSA-65.</span></div><main>
+<section id="web" class="on">
+ <div class="card"><h3>Scan a website</h3><div class="row"><input type="text" id="url" placeholder="https://www.your-site.com/"><button class="go" id="scanBtn">Scan</button></div>
+ <div class="row" style="margin-top:8px"><input type="number" id="recn" min="0" placeholder="Records stored (optional)" style="width:210px;background:#0b1328;border:1px solid var(--b);color:var(--t);padding:8px;border-radius:8px"><input type="number" id="recv" min="0" placeholder="Value per record (your currency)" style="width:240px;background:#0b1328;border:1px solid var(--b);color:var(--t);padding:8px;border-radius:8px"></div>
+ <label class="muted"><input type="checkbox" id="auth"> I own this target or have written permission to assess it</label> <span id="webErr" class="err"></span></div>
+ <details class="card"><summary class="muted">Site blocks the scanner? Paste page HTML / JavaScript here</summary><textarea id="paste" rows="5" style="width:100%;margin-top:10px;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea><p><button class="ghost" id="pasteBtn">Analyze pasted text</button></p></details>
+ <div id="webOut" hidden>
+  <div class="grid"><div class="card"><h3>Security score</h3><div class="row"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="54" fill="none" stroke="#233153" stroke-width="12"/><circle id="ring" cx="65" cy="65" r="54" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 65 65)" stroke-dasharray="339.3" stroke-dashoffset="339.3"/><text id="scoreTxt" x="65" y="72" text-anchor="middle" fill="#e8edff" font-size="28" font-weight="700"></text></svg><div class="muted">Score is a rough indicator, not proof the site is secure.</div></div></div>
+  <div class="card"><h3>Findings by severity</h3><div class="row"><svg id="donut" width="120" height="120" viewBox="0 0 100 100"></svg><div id="sev" style="flex:1"></div></div></div>
+  <div class="card"><h3>Data at risk (harvest now, decrypt later)</h3><div id="data"></div></div></div>
+  <div class="card"><h3>Quantum-safe recommendations</h3><div id="recs"></div></div>
+  <div class="card"><h3>Findings</h3><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Severity</th><th>Algorithm</th><th>Where</th><th>Evidence</th><th>Fix</th></tr></thead><tbody id="rows"></tbody></table></div>
+   <p id="reports" class="row"></p><details><summary class="muted">How is the score calculated?</summary><p id="method" class="muted"></p></details><div id="lim" class="muted"></div></div>
+ </div>
+</section>
+<section id="code">
+ <div class="grid">
+  <div class="card"><h3>1. Paste code</h3><input type="text" id="cname" value="snippet.py" style="width:100%;margin-bottom:8px;background:#0b1328;border:1px solid var(--b);color:var(--t);padding:8px;border-radius:8px"><textarea id="ctext" rows="7" placeholder="Paste Python / JavaScript / TypeScript / Java code" style="width:100%;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea><p><button class="go" id="cPasteBtn">Analyze and secure</button></p></div>
+  <div class="card"><h3>2. Upload files or a ZIP</h3><input type="file" id="cfiles" multiple accept=".py,.js,.mjs,.jsx,.ts,.tsx,.java,.zip"><p class="muted">Whole project as .zip works (max 5 MB, 200 code files).</p><p><button class="go" id="cFileBtn">Analyze and secure</button></p></div>
+  <div class="card"><h3>3. Website link</h3><input type="text" id="curl" placeholder="https://www.your-site.com/" style="width:100%;margin-bottom:8px;background:#0b1328;border:1px solid var(--b);color:var(--t);padding:8px;border-radius:8px"><label class="muted"><input type="checkbox" id="cauth"> I own this site or have permission</label><p><button class="go" id="cUrlBtn">Inspect site code</button></p></div>
+ </div><span id="codeErr" class="err"></span>
+ <div id="codeOut" hidden>
+  <div class="card"><h3>Summary</h3><div id="codeSum"></div><p id="codeDl"></p></div>
+  <div class="card"><h3>Where to change</h3><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Severity</th><th>File:line</th><th>Found</th><th>Suggested change</th></tr></thead><tbody id="codeRows"></tbody></table></div></div>
+  <div class="card" id="diffCard"><h3>Changes made to your code (diff)</h3><pre id="diff" style="overflow:auto;max-height:420px;background:#0b1328;padding:12px;border-radius:8px;font-size:12px"></pre></div>
+ </div>
+</section>
+<section id="hist"><div class="card"><h3>Score trend</h3><svg id="trend" width="100%" height="90" viewBox="0 0 600 90" preserveAspectRatio="none"></svg></div>
+ <div class="card"><h3>Scan history (stored locally in quantumshield.db)</h3><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Time (UTC)</th><th>Type</th><th>Target</th><th>Score</th><th>Findings</th><th>Open / report</th></tr></thead><tbody id="histRows"></tbody></table></div></div></section>
+<section id="bench"><div class="card"><h3>Measured performance on THIS machine</h3><button class="go" id="benchBtn">Run benchmark</button> <span id="benchErr" class="err"></span><div id="benchOut" style="margin-top:14px"></div></div></section>
+<section id="msg">
+ <div class="card"><h3>1. Create your key pair (post-quantum hybrid)</h3><button class="go" id="kgBtn">Generate keys</button> <button class="ghost" id="dlPub">Download public key</button> <button class="ghost" id="dlPriv">Download private key</button>
+  <p class="muted">Public key: share it, others encrypt TO you with it. Private key: keep secret, needed to decrypt.</p>
+  <textarea id="pubk" rows="2" placeholder="Public key" style="width:100%;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea>
+  <textarea id="privk" rows="2" placeholder="Private key (keep secret)" style="width:100%;margin-top:8px;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea></div>
+ <div class="card"><h3>1b. Sender signing keys (optional: proves WHO sent it)</h3><button class="go" id="sgBtn">Generate signing keys</button>
+  <p class="muted">Ed25519 + ML-DSA-65, both must verify. Sender keeps the private key; recipient pastes the sender public key. Filled keys are used automatically: private to sign when encrypting, public to verify when decrypting.</p>
+  <textarea id="sigpub" rows="2" placeholder="Sender public signing key" style="width:100%;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea>
+  <textarea id="sigpriv" rows="2" placeholder="Sender private signing key (secret)" style="width:100%;margin-top:8px;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea></div>
+ <div class="card"><h3>2. Encrypt a message or a file</h3><textarea id="plain" rows="3" placeholder="Type a message..." style="width:100%;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea>
+  <p class="muted">or choose any file: <input type="file" id="efile"></p><button class="go" id="encBtn">Encrypt</button> <span id="encInfo" class="muted"></span></div>
+ <div class="card"><h3>3. Encrypted package / Decrypt</h3><textarea id="pkg" rows="4" placeholder="Encrypted package (base64) appears here; paste one to decrypt" style="width:100%;background:#0b1328;color:var(--t);border:1px solid var(--b);border-radius:8px;padding:8px"></textarea>
+  <p class="muted">or load a .qsx file: <input type="file" id="dfile" accept=".qsx"></p><button class="ghost" id="dlPkg">Download .qsx</button> <button class="go" id="decBtn">Decrypt (uses private key above)</button><div id="decOut" style="margin-top:12px"></div><span id="msgErr" class="err"></span></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let last=null;
+function el(t,txt,css){const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(css)e.style.cssText=css;return e}
+function pill(s){const p=el('span',s,'background:var(--'+(s in {Critical:1,High:1,Medium:1,Low:1}?s:'Info')+')');p.className='pill';return p}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
+function rowOf(cells){const tr=el('tr');cells.forEach(c=>{const td=el('td');td.append(c instanceof Node?c:document.createTextNode(c??''));tr.append(td)});return tr}
+function show(r){last=r;$('webOut').hidden=false;const col=r.score>=70?'#22c55e':r.score>=40?'#eab308':'#ef4444';const ring=$('ring');ring.style.stroke=col;ring.setAttribute('stroke-dashoffset',339.3*(1-r.score/100));$('scoreTxt').textContent=r.score;
+ const sev=$('sev');sev.replaceChildren();const mx=Math.max(1,...Object.values(r.counts));for(const k of ['Critical','High','Medium','Low','Info']){const v=r.counts[k]||0;const d=el('div');d.className='bar';const b=el('i');b.style.cssText='width:'+(v/mx*180)+'px;min-width:3px;background:var(--'+k+')';d.append(el('span',k,'width:64px'),b,el('span',v));sev.append(d)}
+ const d=r.data,dd=$('data');dd.replaceChildren(el('div','Sensitivity '+d.sensitivity+'/100 | HNDL risk: '+d.hndl_risk,'font-size:16px;font-weight:600'),el('div','Detected: '+(d.categories.join(', ')||'none detected')),el('div','Data shelf life: '+(d.shelf_life_years||'n/a')+' years','margin-top:4px'),el('div',d.note,'margin-top:8px;font-size:12px;color:var(--m)'));if(r.exposure)dd.append(el('div','Exposure if decrypted (from your inputs): '+r.exposure.amount_exposed_if_decrypted.toLocaleString(),'margin-top:8px;font-weight:600;color:var(--High)'));
+ const rc=$('recs');rc.replaceChildren();if(!r.recommendations.length)rc.append(el('div','No quantum-vulnerable algorithm detected in what could be scanned.','color:var(--m)'));r.recommendations.forEach(x=>{const e=el('div');e.className='rec';e.append(el('b',x.algorithm+' - '+x.status),el('div','Replace with: '+x.replace_with),el('div',x.why,'color:var(--m)'));rc.append(e)});
+ const tb=$('rows');tb.replaceChildren();r.findings.forEach(f=>tb.append(rowOf([f.id,pill(f.severity),f.algorithm,(f.where||'')+(f.line?':'+f.line:''),f.evidence||'',f.suggested_change||f.remediation||''])));
+ donut(r.counts);$('method').textContent=(r.methodology?r.methodology.formula+' Penalties: '+Object.entries(r.methodology.penalties).map(([k,v])=>k+' '+v).join(', ')+'.':'');reportLinks(r.history_id);
+ $('lim').textContent=(r.tls&&r.tls.tls_version?'TLS '+r.tls.tls_version+' negotiated; key exchange: '+(r.tls.kex_group||'unknown')+(r.tls.pq_hybrid?' (post-quantum hybrid)':' (classical)')+'; server accepts: '+(r.tls.tls_versions||[]).join(', ')+'. Scripts scanned: '+r.scripts_scanned+'. ':'Scripts scanned: '+r.scripts_scanned+'. ')+'Limits: '+r.limits.join(' ')}
+$('scanBtn').onclick=async()=>{$('webErr').textContent='';$('scanBtn').disabled=true;$('scanBtn').textContent='Scanning...';try{show(await post('/api/scan/url',{url:$('url').value,authorized:$('auth').checked,records:$('recn').value,value_per_record:$('recv').value}))}catch(e){$('webErr').textContent=e.message}$('scanBtn').disabled=false;$('scanBtn').textContent='Scan'};
+$('pasteBtn').onclick=async()=>{$('webErr').textContent='';try{show(await post('/api/scan/text',{text:$('paste').value,records:$('recn').value,value_per_record:$('recv').value}))}catch(e){$('webErr').textContent=e.message}};
+const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function save(name,bytes){const a=el('a');a.href=URL.createObjectURL(new Blob([bytes]));a.download=name;a.click()}
+const readBuf=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error('cannot read file'));r.readAsArrayBuffer(f)});
+function renderCode(r,isUrl){$('codeOut').hidden=false;const fs=r.findings,tb=$('codeRows');tb.replaceChildren();
+ fs.forEach(f=>tb.append(rowOf([f.id,pill(f.severity),(f.file||f.where||'').split(/[\\/]/).slice(-2).join('/')+(f.line?':'+f.line:''),f.evidence||'',f.suggested_change||f.remediation||''])));
+ const dl=$('codeDl');dl.replaceChildren();
+ if(isUrl){$('codeSum').textContent=fs.length+' finding(s) in the site code. Score '+r.score+'/100. To get secured code, save the scripts and use option 1 or 2.';$('diffCard').hidden=true;return}
+ $('diffCard').hidden=false;const s=r.stats;$('codeSum').textContent=s.files+' file(s) analyzed, '+s.findings+' finding(s): '+s.auto_fixed+' fixed automatically (weak hashes), '+s.annotated+' marked with a TODO comment (RSA/ECC/DES need design changes, not auto-rewritten).';
+ $('diff').textContent=r.files.map(f=>f.error?('# '+f.name+': '+f.error):(f.note?('# '+f.name+': '+f.note):f.diff)).join('\n')||'No changes needed.';
+ const ok=r.files.filter(f=>f.fixed_b64);if(ok.length){const b=el('button',ok.length===1?'Download secured file':'Download secured code (ZIP)');b.className='go';b.onclick=()=>ok.length===1?save('secured_'+ok[0].name.split('/').pop(),unb64(ok[0].fixed_b64)):save('secured-code.zip',unb64(r.zip_b64));dl.append(b)}}
+async function runCode(files){$('codeErr').textContent='';try{renderCode(await post('/api/code/analyze',{files}))}catch(e){$('codeErr').textContent=e.message}}
+$('cPasteBtn').onclick=()=>runCode([{name:$('cname').value||'snippet.py',content_b64:b64(new TextEncoder().encode($('ctext').value))}]);
+$('cFileBtn').onclick=async()=>{const fl=[...$('cfiles').files];if(!fl.length){$('codeErr').textContent='choose at least one file';return}runCode(await Promise.all(fl.map(async f=>({name:f.name,content_b64:b64(await readBuf(f))}))))};
+$('cUrlBtn').onclick=async()=>{$('codeErr').textContent='';try{renderCode(await post('/api/scan/url',{url:$('curl').value,authorized:$('cauth').checked}),true)}catch(e){$('codeErr').textContent=e.message}};
+$('kgBtn').onclick=async()=>{const k=await post('/api/crypto/keygen',{});$('pubk').value=k.public;$('privk').value=k.private};
+$('dlPub').onclick=()=>$('pubk').value&&save('quantumshield-public.key',new TextEncoder().encode($('pubk').value));
+$('dlPriv').onclick=()=>$('privk').value&&save('quantumshield-PRIVATE.key',new TextEncoder().encode($('privk').value));
+$('encBtn').onclick=async()=>{$('msgErr').textContent='';try{const f=$('efile').files[0];const body=f?{public:$('pubk').value,filename:f.name,data_b64:b64(await readBuf(f))}:{public:$('pubk').value,message:$('plain').value};if($('sigpriv').value)body.signing_private=$('sigpriv').value;const r=await post('/api/crypto/encrypt',body);$('pkg').value=r.package_b64;$('encInfo').textContent=(r.signed?'Signed + ':'')+'Encrypted: '+r.package_bytes+' bytes ('+r.filename+'). Original is not recoverable without your private key.'}catch(e){$('msgErr').textContent=e.message}};
+$('dlPkg').onclick=()=>$('pkg').value&&save('encrypted.qsx',unb64($('pkg').value.replace(/\s/g,'')));
+$('dfile').onchange=async()=>{const f=$('dfile').files[0];if(f)$('pkg').value=b64(await readBuf(f))};
+$('decBtn').onclick=async()=>{$('msgErr').textContent='';const o=$('decOut');o.replaceChildren();try{const r=await post('/api/crypto/decrypt',{private:$('privk').value,package_b64:$('pkg').value,sender_public:$('sigpub').value});
+ if(r.text!==null){o.append(el('div','Decrypted message:','color:var(--m)'),el('div',r.text,'font-size:16px;font-weight:600;color:var(--ok)'))}else{const b=el('button','Download decrypted file: '+r.filename);b.className='go';b.onclick=()=>save(r.filename,unb64(r.data_b64));o.append(b)}o.append(el('div',r.verified?'Sender verified (Ed25519 + ML-DSA-65)':(r.signed?'Package is signed but sender was NOT verified (no sender key given)':'Package is not signed'),'margin-top:8px;color:'+(r.verified?'var(--ok)':'var(--m)')))}catch(e){$('msgErr').textContent=e.message}};
+const NS='http://www.w3.org/2000/svg';function svgEl(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function donut(c){const s=$('donut');s.replaceChildren();const tot=Object.values(c).reduce((a,b)=>a+b,0),C=2*Math.PI*40;let off=0;s.append(svgEl('circle',{cx:50,cy:50,r:40,fill:'none',stroke:'#233153','stroke-width':14}));
+ for(const k of ['Critical','High','Medium','Low','Info']){const v=c[k]||0;if(!v)continue;const l=v/tot*C;s.append(svgEl('circle',{cx:50,cy:50,r:40,fill:'none',stroke:'var(--'+k+')','stroke-width':14,'stroke-dasharray':l+' '+(C-l),'stroke-dashoffset':-off,transform:'rotate(-90 50 50)'}));off+=l}
+ const t=svgEl('text',{x:50,y:56,'text-anchor':'middle',fill:'#e8edff','font-size':18,'font-weight':700});t.textContent=tot;s.append(t)}
+function reportLinks(id){const d=$('reports');d.replaceChildren();if(!id)return;['pdf','html','csv','json'].forEach(f=>{const a=el('a','Download '+f.toUpperCase());a.className='ghost';a.href='/api/history/'+id+'/report?format='+f;d.append(a)})}
+async function loadHist(){const r=await (await fetch('/api/history')).json();const tb=$('histRows');tb.replaceChildren();const sc=r.scans.slice().reverse().map(x=>x.score).filter(x=>x!==null);
+ r.scans.forEach(x=>{const open=el('span');const b=el('button','Open');b.className='ghost';b.onclick=async()=>{const d=await (await fetch('/api/history/'+x.id)).json();if(x.kind==='code'){return}document.querySelector('[data-t=web]').click();show(d)};
+  const del=el('button','Delete');del.className='ghost';del.onclick=async()=>{await fetch('/api/history/'+x.id,{method:'DELETE'});loadHist()};open.append(b,' ',del,' ');['pdf','csv'].forEach(f=>{const a=el('a',f.toUpperCase());a.className='ghost';a.href='/api/history/'+x.id+'/report?format='+f;open.append(a,' ')});
+  tb.append(rowOf([x.id,x.ts.replace('T',' ').slice(0,19),x.kind,x.target,x.score,x.findings,open]))});
+ const s=$('trend');s.replaceChildren();if(sc.length>1){const pts=sc.map((v,i)=>(i/(sc.length-1)*590+5)+','+(85-v*0.8)).join(' ');s.append(svgEl('polyline',{points:pts,fill:'none',stroke:'#22d3ee','stroke-width':2.5,'vector-effect':'non-scaling-stroke'}))}}
+document.querySelector('[data-t=hist]').addEventListener('click',()=>loadHist());
+$('benchBtn').onclick=async()=>{$('benchErr').textContent='';$('benchBtn').disabled=true;try{const r=await (await fetch('/api/benchmark')).json();const o=$('benchOut');o.replaceChildren();const mx=Math.max(...r.rows.map(x=>x.mean_ms));
+ r.rows.forEach(x=>{const d=el('div');d.className='bar';const b=el('i');b.style.cssText='width:'+Math.max(3,x.mean_ms/mx*320)+'px;background:linear-gradient(90deg,#22d3ee,#a78bfa)';d.append(el('span',x.operation,'width:210px'),b,el('span',x.mean_ms+' ms (median '+x.median_ms+')'));o.append(d)});
+ o.append(el('p','Sizes (bytes): '+Object.entries(r.sizes).map(([k,v])=>k.replace(/_/g,' ')+' = '+v).join('; '),'color:var(--m);margin-top:12px'),el('p',r.note,'color:var(--m)'))}catch(e){$('benchErr').textContent=e.message}$('benchBtn').disabled=false};
+$('sgBtn').onclick=async()=>{const k=await post('/api/crypto/sign-keygen',{});$('sigpub').value=k.public;$('sigpriv').value=k.private};
+</script></body></html>
